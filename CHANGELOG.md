@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Published all 49 project source, documentation and resource files at `alialsoodani/JABAL-Studio` with MIT licensing, contribution/reporting links and repository topics. Verified anonymous source ZIP download and matching Git file objects. Windows CI passed all 57 tests and built the application and installer; binary artifact upload remained skipped. Updated publishing instructions for the connected `main` branch. No public installer release was published.
+
 - Prepared bilingual public-project documentation, synthetic-data screenshots, privacy and contributor guidance, issue/PR templates, draft 0.5.0 release notes and a GitHub publishing guide. CI now checks pull requests and requires an explicit manual choice to expose installer artifacts after dependency-source requirements are completed. No application or audio behavior changed.
 
 ## 0.5.0 — 25 November 2026

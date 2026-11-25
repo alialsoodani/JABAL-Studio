@@ -1,5 +1,13 @@
 # Test report — 26 November 2026
 
+## GitHub source publication — 26 November 2026
+
+- Created the public [alialsoodani/JABAL-Studio](https://github.com/alialsoodani/JABAL-Studio) repository and pushed the 49 reviewed source, documentation and resource files in initial commit `95c04b2361756ebe342973b73d8b444ee964d6eb`. Local `main` tracks `origin/main`. The previous staged index was backed up before committing; existing work was included rather than discarded. Commits use the owner's GitHub noreply address.
+- Verified public visibility, default branch `main`, GitHub's MIT license detection and the project description. Added audio, Arabic, Python, PySide6, Windows and related repository topics. The published Git tree matched all 49 local commit file objects.
+- Downloaded the source ZIP anonymously and verified all 49 archive entries against the published Git blob hashes. Inspected the live GitHub repository page, Arabic introduction and synthetic screenshot rendering. Development and privacy documentation, the English screenshot and issue templates are included.
+- [Windows CI run 45715947619](https://github.com/alialsoodani/JABAL-Studio/actions/runs/45715947619) succeeded on the hosted `windows-2022` runner. Its logs report **57 passed in 17.20s**, followed by successful application packaging and Inno Setup compilation. Installer artifact upload was skipped and the run exposed zero downloadable artifacts.
+- No public release or installer was published. Application code, audio behavior and the locally tested installer were unchanged. Follow-up publishing-status edits affect documentation only. Remaining public binary distribution work and human audio/accessibility checks stay tracked in `FUTURE_CHANGES_AR.md`.
+
 ## GitHub publication preparation — 26 November 2026
 
 - Added Arabic/English project orientation, two synthetic-audio screenshots, privacy details, contributor guidance, bilingual issue/PR templates, draft release notes, a copied build-version manifest and a publishing guide for the proposed `alialsoodani/JABAL-Studio` repository.
