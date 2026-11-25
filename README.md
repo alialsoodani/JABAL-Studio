@@ -2,6 +2,8 @@
 
 لصوتك حضور · Give Your Voice Presence
 
+**[تنزيل ملف التنصيب EXE — Windows 11 x64 / Download installer](https://github.com/alialsoodani/JABAL-Studio/releases/download/v0.5.0/JABAL-Studio-Setup-0.5.0-x64.exe)** · [معلومات الإصدار / Release notes](https://github.com/alialsoodani/JABAL-Studio/releases/tag/v0.5.0)
+
 [تنزيل الكود / Download source ZIP](https://github.com/alialsoodani/JABAL-Studio/archive/refs/heads/main.zip) · [المشكلات والاقتراحات / Issues](https://github.com/alialsoodani/JABAL-Studio/issues) · [Windows checks](https://github.com/alialsoodani/JABAL-Studio/actions/workflows/windows.yml)
 
 تطبيق ويندوز لتحسين تسجيلات الكلام والتلاوة، بواجهة عربية وإنجليزية. استورد تسجيلك أو سجّله بالميكروفون، واضبط الصوت بنفسك أو استخدم المقارنة المرجعية المحلية. يمكنك أيضًا الاستعانة بأداة ذكاء اصطناعي خارجية لاقتراح الإعدادات، ثم مراجعتها وتطبيقها داخل جبل.
@@ -24,9 +26,9 @@ JABAL Studio is an Arabic-first, offline Windows desktop application for improvi
 
 ## نسخة التنصيب / Windows installer
 
-**حالة النشر:** الكود والتوثيق متاحان للعامة في هذا المستودع؛ لم يُنشر المثبّت للتنزيل العام بعد. حزمة 0.5.0 أُعدّت واختُبرت محليًا، وينتظر نشرها إكمال مرفقات مصادر المكونات الخارجية. عند إتاحتها، افتح **Releases → Assets** وحمّل `JABAL-Studio-Setup-0.5.0-x64.exe` ثم شغّله واختر لغة التنصيب. يحتوي متطلبات التشغيل، ويمكنك فتح **JABAL Studio** من قائمة ابدأ.
+حمّل ملف التنصيب من الرابط أعلاه، ثم شغّله واختر لغة التنصيب. يحتوي مفسّر Python ومكتبات التطبيق والخط العربي وأدوات الصوت. افتح **JABAL Studio** من قائمة ابدأ؛ لا تحتاج تثبيت Python أو استخدام PowerShell لتشغيل النسخة المنصّبة. مرفق الرخص والمصادر للمطورين والتوثيق، ولا يلزم لتنصيب التطبيق.
 
-**Publication status:** project source and documentation are public; no public installer download has been released yet. The 0.5.0 installer has been built and tested locally. Binary publication is pending the dependency source arrangements in [third-party notices](docs/THIRD_PARTY.md). Once published, download `JABAL-Studio-Setup-0.5.0-x64.exe` from **Releases → Assets**. The installer includes the runtime; Python is needed for source development.
+Download the installer using the link above, run it, and open JABAL Studio from the Start menu. Python, application libraries, the Arabic font and audio codecs are bundled. Python is needed for source development. The third-party archive contains license texts and source information for developers and is not required to install or run JABAL.
 
 Release 0.5.0 is packaged as `JABAL-Studio-Setup-0.5.0-x64.exe` under `dist/installer`. Setup supports Arabic and English and installs the runtime, fonts and audio codecs for the current Windows user. Windows 11 x64 is the tested target. Windows 12 compatibility remains unverified. Settings and reference metadata stay under `%LOCALAPPDATA%\JABAL Studio` across application updates and uninstallation. Audio files remain at their selected locations.
 
