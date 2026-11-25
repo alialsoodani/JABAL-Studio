@@ -1,0 +1,11 @@
+# Third-party notices
+
+This project uses PySide6/Qt (LGPLv3/commercial choice), NumPy (BSD-3-Clause), SciPy (BSD-3-Clause), SoundFile (BSD-3-Clause) with libsndfile (LGPL), imageio-ffmpeg (BSD-2-Clause), and FFmpeg (LGPL/GPL depending on the bundled binary configuration). PyInstaller is GPL with a bootloader exception and is a build dependency.
+
+Noto Sans Arabic is bundled under the SIL Open Font License 1.1. The full notice is in `assets/fonts/OFL.txt`.
+
+The 0.5.0 Windows bundle includes runtime distribution license files and complete GPLv3, LGPLv3, LGPLv2.1, Python and font license texts under `_internal/licenses`. `_internal/docs/build-info.json` records the versions used, and `ffmpeg-version.txt` records the actual binary configuration. Qt/PySide source releases are available from [Qt's source repositories](https://code.qt.io/cgit/) and [Qt downloads](https://download.qt.io/official_releases/). FFmpeg release sources are available from the [FFmpeg source repository](https://github.com/FFmpeg/FFmpeg/tree/n9.0.2), and the binary's provider is identified below. These records support source identification. Before redistributing installer binaries, including limited sharing or publishing on GitHub, arrange corresponding source distribution for the exact bundled third-party binaries and their linked components.
+
+The Windows FFmpeg binary bundled by imageio-ffmpeg 0.8.1 reports `ffmpeg version 9.0.2-essentials_build-www.gyan.dev` and flags `--enable-gpl --enable-version3 --enable-static`. Treat this binary as GPLv3. [Gyan's build page](https://www.gyan.dev/ffmpeg/builds/) also describes its static builds as GPLv3 and links the 9.0.2 FFmpeg source commit. A public installer release must provide corresponding source and license notices alongside the binary, following the [FFmpeg legal guidance](https://ffmpeg.org/legal.html). Qt LGPL compliance requires preserved notices and the ability to replace its shared libraries. Release CI is not license certification.
+
+The installer was compiled using Inno Setup 7.1.1 in its noncommercial mode. [Inno Setup's licensing page](https://jrsoftware.org/inno-setup/downloads) states that commercial use requires a license; any commercial distribution must obtain one or use another installer system.

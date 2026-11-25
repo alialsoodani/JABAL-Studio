@@ -1,0 +1,37 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      upload_installer:
+        description: 'Upload installer only after dependency-source distribution requirements are completed'
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.12
+      - run: uv sync --extra dev --frozen
+      - run: uv run pytest -q
+      - run: powershell -ExecutionPolicy Bypass -File scripts/build.ps1
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Build installer
+        shell: powershell
+        run: |
+          $env:PATH += ';C:\Program Files (x86)\Inno Setup 7;C:\Program Files (x86)\Inno Setup 6'
+          & .\scripts\build-installer.ps1 -SkipBuild
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_installer }}
+        with:
+          name: jabal-studio-windows
+          path: |
+            dist/installer/*.exe
+            dist/installer/*.sha256
