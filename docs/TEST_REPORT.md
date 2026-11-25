@@ -1,5 +1,14 @@
 # Test report — 26 November 2026
 
+## Public Windows installer — 26 November 2026
+
+- Published [GitHub release v0.5.0](https://github.com/alialsoodani/JABAL-Studio/releases/tag/v0.5.0) from source commit `320fbab55afee63855c9de275d08bae6ad2bf955`. It is a public, non-draft release. The installer is the previously tested 0.5.0 binary; no processing code or installer bytes were changed for publication.
+- Downloaded the complete EXE anonymously through its [direct download URL](https://github.com/alialsoodani/JABAL-Studio/releases/download/v0.5.0/JABAL-Studio-Setup-0.5.0-x64.exe). Verified **97,984,844 bytes**, the Windows executable header, and SHA-256 `9b043fc81d9a9e9a562aeee1d4f16aded848e4c1835faddae28ef4c556625cb0`. Also downloaded and checked the public checksum sidecar. These bytes match the Arabic/English install/startup/uninstall checks recorded below.
+- Confirmed the packaged Python DLL, Visual C++ runtime, Qt Widgets library, Arabic font and audio tools are included. Users install the EXE; Python and PowerShell are not additional runtime requirements. The tested target remains Windows 11 x64. Windows 12, additional hardware and a developer-tool-free Windows VM remain untested. The installer is unsigned.
+- Published `JABAL-Studio-0.5.0-Third-Party.zip` (**43,139,212 bytes**, SHA-256 `51415262d82ec8415ab51b9a2836a6caec3013e71a8809e168f7929cbb48d555`) containing license texts, source information and four upstream source archives. Checked the tar archives and ZIP integrity. Verified the upstream Qt source archive is accessible, and recorded version-specific source locations for runtime Python packages. The source ZIP is optional for application users.
+- Read the Qt playback FFmpeg version/configuration directly from the bundled DLL: **9.0.1**, distinct from the GPL-enabled standalone FFmpeg **9.0.2** executable. Both core source archives are included, alongside PySide/shiboken 6.12.0 and libsndfile 1.2.2. The Gyan provider identifies the standalone FFmpeg source commit as `946fcce07b6dcd0331c8cc609192aeff5e1924f8`. Further static dependency provenance/archival work is explicitly described in the source notes; this collection is not a certification of a fully reproducible third-party toolchain.
+- This publication changed documentation and assets, so the existing 57-test source result and exact-binary installation checks were reused. The newly required check was the anonymous public download and byte-for-byte identity verification, which passed.
+
 ## GitHub source publication — 26 November 2026
 
 - Created the public [alialsoodani/JABAL-Studio](https://github.com/alialsoodani/JABAL-Studio) repository and pushed the 49 reviewed source, documentation and resource files in initial commit `95c04b2361756ebe342973b73d8b444ee964d6eb`. Local `main` tracks `origin/main`. The previous staged index was backed up before committing; existing work was included rather than discarded. Commits use the owner's GitHub noreply address.

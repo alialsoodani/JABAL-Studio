@@ -2,11 +2,13 @@
 
 ## Unreleased
 
-- Published all 49 project source, documentation and resource files at `alialsoodani/JABAL-Studio` with MIT licensing, contribution/reporting links and repository topics. Verified anonymous source ZIP download and matching Git file objects. Windows CI passed all 57 tests and built the application and installer; binary artifact upload remained skipped. Updated publishing instructions for the connected `main` branch. No public installer release was published.
+## 0.5.0 — 26 November 2026
 
-- Prepared bilingual public-project documentation, synthetic-data screenshots, privacy and contributor guidance, issue/PR templates, draft 0.5.0 release notes and a GitHub publishing guide. CI now checks pull requests and requires an explicit manual choice to expose installer artifacts after dependency-source requirements are completed. No application or audio behavior changed.
+- Published the self-contained Windows x64 installer in GitHub release `v0.5.0`, with a direct anonymous download, SHA-256 sidecar and a third-party license/source archive. Downloaded all 97,984,844 installer bytes without authentication and verified identity with the installer tested locally. Python, the Arabic font, runtime libraries and audio tools are included.
 
-## 0.5.0 — 25 November 2026
+- Published the project source and documentation at `alialsoodani/JABAL-Studio` with MIT licensing, contribution/reporting links and repository topics. Verified anonymous source ZIP download and matching Git file objects. Windows CI passed all 57 tests and built the application and installer; automatic CI artifact upload remains disabled by default.
+
+- Added bilingual public-project documentation, synthetic-data screenshots, privacy and contributor guidance, issue/PR templates, release notes and a GitHub publishing guide. Added source archives for FFmpeg 9.0.2/9.0.1, PySide/shiboken 6.12.0 and libsndfile 1.2.2 to the third-party archive, plus the upstream Qt source location, runtime notices and build flags. Further upstream static-dependency provenance remains a maintainer task. Application and audio behavior were unchanged by publication.
 
 - Packaged the guided studio and reference/AI workflows in a versioned Windows 11 x64 installer with Arabic/English setup, optional desktop shortcut, version metadata, runtime notices, and SHA-256 checksum.
 - Added copy-time Arabic/English conversational AI instructions, shared settings bounds, supported-change examples and follow-up resynchronization guidance. AI replies can include explanation around one complete JSON proposal. Missing/duplicate fields and ambiguous proposals are rejected, with localized value/band diagnostics for invalid equalizer gains.
