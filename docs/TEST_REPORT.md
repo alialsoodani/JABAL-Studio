@@ -1,5 +1,12 @@
 # Test report — 26 November 2026
 
+## Public 0.6.0 Beta — verified download
+
+- Published [0.6.0 Beta](https://github.com/alialsoodani/JABAL-Studio/releases/tag/v0.6.0) from source commit `cb3b1b69003202756e43bb60290b3a1f9de50b46`, with the GitHub prerelease flag. The repository's main branch now includes the feature and documentation. Stable 0.5.0 and its installer remain available; GitHub's stable `latest` endpoint still identifies 0.5.0.
+- Downloaded the [public installer](https://github.com/alialsoodani/JABAL-Studio/releases/download/v0.6.0/JABAL-Studio-Setup-0.6.0-x64.exe) completely without authentication: **100,659,983 bytes**, SHA-256 `c0805b0fdad16a757b4f892456c5038cb2ba4fc785ade8e26c6bc6d3b157d4df`. These are the exact bytes used for the final Arabic/English installation, startup and uninstallation checks. Visually checked the localized beta welcome messages in both languages; their text fits.
+- Verified all five public assets by size and SHA-256, including the installer/source-archive checksum files and download manifest. Downloaded the tag's source ZIP anonymously, checked ZIP integrity and matched all **65** source files to their Git blob hashes. Personal recordings, reference files, preferences, credentials, build helpers and QA data were excluded from the source publication.
+- [Windows CI run 45876874701](https://github.com/alialsoodani/JABAL-Studio/actions/runs/45876874701) passed **70 tests in 22.03 seconds**, then built the application and installer. CI artifact upload stayed disabled; the public release uses the locally tested beta installer and includes the notices/source archive described below. The release remains unsigned; Windows 12, additional hardware and human listening checks remain unverified.
+
 ## Windows 0.6.0 Beta packaging
 
 - Built the Windows x64 application and beta installer from the local 0.6.0 source. Runtime checks matched `uv.lock`. All four background FLAC files, bilingual manifest and notice are present in the frozen payload; Python, Qt, the Arabic font and audio codecs remain bundled. The final downloadable installer is checked again before publication and identified by its SHA-256 sidecar/download manifest.
