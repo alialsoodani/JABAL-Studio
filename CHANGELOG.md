@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a static Arabic/English GitHub Pages project website with download links, product screenshots, workflow, privacy and processing limits. Added canonical/alternate-language metadata, a sitemap, checked public-only output, and a scoped deployment workflow. Documented the owner's Search Console verification step; search indexing and ranking remain controlled by search engines. Application and published installer bytes are unchanged.
+
 ## 0.6.0 Beta — 26 November 2026
 
 - Published GitHub prerelease `v0.6.0` with the self-contained Windows x64 installer, two checksum files, dependency source/notice archive and download manifest. Verified anonymous downloads and exact installer identity, plus all 65 tagged source files. Windows CI passed 70 tests and built the application/installer. Stable 0.5.0 remains available.

@@ -1,5 +1,11 @@
 # Test report — 26 November 2026
 
+## Bilingual project website
+
+- Added a buildless static Arabic/English site, generated with Python's standard library and deployed separately from the Windows application. `scripts/check_site.py` passes for HTML language/direction, one H1 per page, bilingual names, descriptions, canonical and reciprocal alternate-language URLs, local links, image labels/dimensions, beta information and the two-URL sitemap. The deploy output is restricted to ten explicit public files; it has no audio-upload forms, client JavaScript, trackers, runtime package or private QA data.
+- Inspected Edge renders at **1440×1100** and **390×844** CSS pixels in both languages. Browser DOM measurements show no horizontal overflow; FAQ details open and close with Enter. Checked the hero, phone layout, FAQ, download area and footer, using an isolated headless profile. A first screenshot-only invocation used Edge's minimum layout viewport rather than the requested narrow bitmap; final checks use explicit browser device metrics, and verify `innerWidth` as well as document width. Captures and measurements are private under `build/website-qa`.
+- Website checks are scoped to this content/deployment change. The app's audio processing and published 0.6.0 installer are unchanged; the preceding 70-test application and exact-binary installation/download results remain applicable. Google indexing/ranking is not established by these checks. Search Console ownership verification and an indexing request require the owner's Google account, as documented in `SEARCH_VISIBILITY_AR.md`.
+
 ## Public 0.6.0 Beta — verified download
 
 - Published [0.6.0 Beta](https://github.com/alialsoodani/JABAL-Studio/releases/tag/v0.6.0) from source commit `cb3b1b69003202756e43bb60290b3a1f9de50b46`, with the GitHub prerelease flag. The repository's main branch now includes the feature and documentation. Stable 0.5.0 and its installer remain available; GitHub's stable `latest` endpoint still identifies 0.5.0.

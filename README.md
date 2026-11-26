@@ -2,6 +2,8 @@
 
 لصوتك حضور · Give Your Voice Presence
 
+**[موقع جبل ستوديو بالعربية](https://alialsoodani.github.io/JABAL-Studio/)** · **[English website](https://alialsoodani.github.io/JABAL-Studio/en/)**
+
 **[تنزيل 0.6.0 التجريبي — ملف تنصيب EXE / Download 0.6.0 Beta installer](https://github.com/alialsoodani/JABAL-Studio/releases/download/v0.6.0/JABAL-Studio-Setup-0.6.0-x64.exe)** · [ملاحظات الإصدار التجريبي / Beta release notes](https://github.com/alialsoodani/JABAL-Studio/releases/tag/v0.6.0)
 
 ميزة الخلفية الصوتية والخفض التلقائي قيد التجربة. استمع إلى النتيجة قبل التصدير. / Background audio and automatic ducking are experimental. Listen before exporting.
@@ -10,9 +12,9 @@
 
 [تنزيل الكود / Download source ZIP](https://github.com/alialsoodani/JABAL-Studio/archive/refs/heads/main.zip) · [المشكلات والاقتراحات / Issues](https://github.com/alialsoodani/JABAL-Studio/issues) · [Windows checks](https://github.com/alialsoodani/JABAL-Studio/actions/workflows/windows.yml)
 
-تطبيق ويندوز لتحسين تسجيلات الكلام والتلاوة، بواجهة عربية وإنجليزية. استورد تسجيلك أو سجّله بالميكروفون، واضبط الصوت بنفسك أو استخدم المقارنة المرجعية المحلية. يمكنك أيضًا الاستعانة بأداة ذكاء اصطناعي خارجية لاقتراح الإعدادات، ثم مراجعتها وتطبيقها داخل جبل.
+جبل ستوديو (JABAL Studio) استوديو صوتي مبسّط لويندوز، لتحسين الصوت وتقليل الضوضاء في تسجيلات الكلام والتلاوة، بواجهة عربية وإنجليزية. استورد تسجيلك أو سجّله بالميكروفون، واضبط الوضوح والدفء ومستوى الصوت بنفسك أو استخدم المقارنة المرجعية المحلية. يمكنك أيضًا الاستعانة بأداة ذكاء اصطناعي خارجية لاقتراح الإعدادات، ثم مراجعتها وتطبيقها داخل جبل.
 
-JABAL Studio is an Arabic-first, offline Windows desktop application for improving spoken-word recordings. Five modes cover Quran recitation, poetry, lectures, podcasts, and audiobooks. It preserves the source file and exports an enhanced recording with an optional, localized HTML report.
+JABAL Studio (جبل ستوديو) is an Arabic/English Windows audio studio for offline voice enhancement and noise reduction. Five modes cover Quran recitation, poetry, lectures, podcasts, and audiobooks. Adjust clarity, warmth and level, compare with a reference locally, or use manual AI-guided settings. It preserves the source file and exports an enhanced recording with an optional, localized HTML report.
 
 ![واجهة جبل ستوديو بالعربية — تسجيل تجريبي](docs/images/studio-ar.png)
 
@@ -31,6 +33,7 @@ JABAL Studio is an Arabic-first, offline Windows desktop application for improvi
 | تطوير التطبيق / Contribute | [دليل المساهمة / Contributing](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md) |
 | معرفة التغييرات والاختبارات / Changes and checks | [Changelog](CHANGELOG.md) · [Test report](docs/TEST_REPORT.md) |
 | نشر المشروع / Publish this project | [دليل GitHub](docs/GITHUB_PUBLISHING_AR.md) · [0.6.0 Beta release notes](docs/releases/0.6.0.md) |
+| ظهور المشروع في البحث / Search visibility | [الموقع والفهرسة في Google](docs/SEARCH_VISIBILITY_AR.md) |
 
 ## نسخة التنصيب / Windows installer
 

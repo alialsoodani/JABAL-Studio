@@ -19,3 +19,9 @@ AI Calibration uses manual sharing. JABAL prepares a text package containing num
 Optional backgrounds use a local file or an original bundled track, processed entirely on your computer. No background audio is uploaded, and its source file is unchanged. The selection belongs to the current recording and clears when another recording is opened. An optional report includes the background name, strength and mix measurements; review it before sharing.
 
 Settings and reference paths/metadata are stored locally under `%LOCALAPPDATA%\JABAL Studio`. Playback and processing use local temporary audio files. Saving a plain-language report or analysis package is optional. Screenshots, reports and file paths may reveal private descriptions; review them before sharing on GitHub or elsewhere. Uninstallation retains your local settings and audio files.
+
+## موقع المشروع / Project website
+
+الموقع التعريفي لا يستقبل ملفات صوت أو ردود أدوات ذكاء اصطناعي، ولا يضيف تحليلات زيارات أو نماذج إرسال. تستضيفه GitHub Pages؛ تسجل GitHub معلومات اتصال مثل عنوان IP لأغراض الأمان وفق [سياسة خصوصية GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). تبقى خصوصية معالجة الصوت داخل التطبيق كما هو موضح أعلاه.
+
+The information website accepts no audio uploads or AI replies and adds no visitor analytics or submission forms. GitHub Pages hosts it; GitHub records connection information such as IP addresses for security under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The application's local audio-processing privacy remains as described above.
