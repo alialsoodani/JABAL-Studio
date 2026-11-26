@@ -33,6 +33,16 @@ python -m http.server 8765 --bind 127.0.0.1 --directory build/pages
 
 هذه الخطوة تحتاج حساب Google للمالك؛ لا تكفي صلاحية إدارة مستودع GitHub. لا تشارك كلمة مرورك أو مفتاح API.
 
+### التحقق بملف HTML الحالي
+
+زوّد المالك المشروع بملف `google52661fd5c3b96b86.html` الذي نزّله من Search Console. يحفظ الموقع الملف باسمه ومحتواه الأصليين داخل `site/`، ويحدده `google_verification_file` في `site/config.json` لينشره في جذر صفحة المشروع. رابط الملف المطلوب هو:
+
+https://alialsoodani.github.io/JABAL-Studio/google52661fd5c3b96b86.html
+
+بعد اكتمال النشر والتأكد من فتح الرابط دون تسجيل دخول، اضغط **Verify / تحقّق** في خيار **HTML file / ملف HTML** لنفس خاصية بادئة URL المذكورة أعلاه. لا تحذف الملف بعد التحقق؛ قد يعيد Google فحصه. بعد نجاح التحقق، أرسل `sitemap.xml` من **Sitemaps**، وافحص الصفحتين العربية والإنجليزية في **URL Inspection** لطلب الفهرسة. إتاحة الملف ليست وحدها تأكيدًا لنجاح التحقق في حساب Google.
+
+### التحقق بوسم HTML كبديل
+
 1. افتح [Google Search Console](https://search.google.com/search-console/) وسجّل الدخول بنفسك.
 2. أضف موقعًا بنوع **URL prefix / بادئة عنوان URL**، وأدخل `https://alialsoodani.github.io/JABAL-Studio/` كاملًا مع HTTPS والشرطة الأخيرة.
 3. اختر التحقق باستخدام **HTML tag / علامة HTML**. انسخ قيمة `content` من وسم `google-site-verification` الذي يعطيه Google.

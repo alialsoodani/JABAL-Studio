@@ -1,5 +1,9 @@
 # Test report — 26 November 2026
 
+## Google ownership verification file
+
+- Added the owner's supplied `google52661fd5c3b96b86.html` to the explicit website output. The builder validates its filename and verification text, copies the original bytes, and the website checker confirms byte-for-byte equality and an eleven-file public allowlist. Both language pages and their existing metadata/navigation checks still pass. The Google HTML-tag option remains available; this file uses the separate HTML-file verification method. Desktop code and installer bytes are unchanged. Confirming ownership and requesting indexing still require the owner's Search Console account.
+
 ## Bilingual project website
 
 - Added a buildless static Arabic/English site, generated with Python's standard library and deployed separately from the Windows application. `scripts/check_site.py` passes for HTML language/direction, one H1 per page, bilingual names, descriptions, canonical and reciprocal alternate-language URLs, local links, image labels/dimensions, beta information and the two-URL sitemap. The deploy output is restricted to ten explicit public files; it has no audio-upload forms, client JavaScript, trackers, runtime package or private QA data.

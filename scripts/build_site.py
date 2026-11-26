@@ -36,6 +36,13 @@ def build(destination: Path) -> None:
     download = repo + "/releases/download/v" + version + "/JABAL-Studio-Setup-" + version + "-x64.exe"
     assets = destination / "assets"
     assets.mkdir(parents=True, exist_ok=True)
+    verification_file = config.get("google_verification_file", "")
+    if verification_file:
+        assert re.fullmatch(r"google[0-9a-f]{16}\.html", verification_file), "Use the Google verification filename"
+        verification_source = source / verification_file
+        assert verification_source.read_bytes().strip() == (
+            "google-site-verification: " + verification_file).encode("ascii"), "Keep the Google file unchanged"
+        shutil.copy2(verification_source, destination / verification_file)
     for name in ("studio-ar.png", "studio-en.png", "background-ar.png", "background-en.png"):
         shutil.copy2(ROOT / "docs/images" / name, assets / name)
     shutil.copy2(ROOT / "src/jabal/assets/jabal.ico", assets / "jabal.ico")

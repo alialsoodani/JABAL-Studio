@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the owner's Google HTML verification file to the website's explicit public output, preserving its filename and contents for Search Console ownership verification. No desktop application or installer changes.
 - Added a static Arabic/English GitHub Pages project website with download links, product screenshots, workflow, privacy and processing limits. Added canonical/alternate-language metadata, a sitemap, checked public-only output, and a scoped deployment workflow. Documented the owner's Search Console verification step; search indexing and ranking remain controlled by search engines. Application and published installer bytes are unchanged.
 
 ## 0.6.0 Beta — 26 November 2026

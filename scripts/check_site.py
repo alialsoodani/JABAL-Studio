@@ -5,6 +5,7 @@ import argparse
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
 
@@ -72,9 +73,17 @@ def check(root: Path):
     locations = [item.text for item in ET.parse(root / "sitemap.xml").findall("s:url/s:loc", ns)]
     assert locations == [base, base + "en/"]
     files = [p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()]
-    assert set(files) == {"index.html", "en/index.html", "sitemap.xml", ".nojekyll",
+    expected_files = {"index.html", "en/index.html", "sitemap.xml", ".nojekyll",
                          "assets/styles.css", "assets/jabal.ico", "assets/studio-ar.png", "assets/studio-en.png",
-                         "assets/background-ar.png", "assets/background-en.png"}, files
+                         "assets/background-ar.png", "assets/background-en.png"}
+    verification_file = config.get("google_verification_file", "")
+    if verification_file:
+        assert re.fullmatch(r"google[0-9a-f]{16}\.html", verification_file)
+        verification_data = (root / verification_file).read_bytes()
+        assert verification_data == (ROOT / "site" / verification_file).read_bytes(), "Google verification file changed"
+        assert verification_data.strip() == ("google-site-verification: " + verification_file).encode("ascii")
+        expected_files.add(verification_file)
+    assert set(files) == expected_files, files
     print("Verified both languages, canonical/hreflang, descriptions, sitemap, navigation, assets and public-only output")
 
 
