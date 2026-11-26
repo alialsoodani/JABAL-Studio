@@ -5,11 +5,23 @@ from pathlib import Path
 from .core import EQ_FREQUENCIES, MODES
 
 
-def write_html_report(path: Path, source: str, before: dict, after: dict, settings, language: str) -> None:
+def write_html_report(path: Path, source: str, before: dict, after: dict, settings, language: str,
+                      *, background: dict | None = None) -> None:
     ar = language == "ar"
 
     def t(arabic, english):
         return arabic if ar else english
+
+    background_section = ""
+    if background:
+        mix = background["metrics"]
+        background_section = f'''<h2>{t("الخلفية الصوتية", "Background audio")}</h2>
+<p><bdi>{escape(background["name"])}</bdi> — {t("قوة الخلفية", "Background strength")}
+<bdi>{background["strength"]} / 100</bdi></p>
+<p>{t("خُفضت الخلفية تلقائيًا أثناء الكلام. تصف المقارنة أعلاه الصوت وحده قبل إضافة الخلفية.",
+"The background was automatically lowered during speech. The comparison above describes speech before adding the background.")}</p>
+<p>{t("مستوى المزج النهائي", "Final mix level")} <bdi>{mix["rms_dbfs"]} dBFS</bdi>;
+{t("أعلى ذروة في المزج", "Mix sample peak")} <bdi>{mix["peak_dbfs"]} dBFS</bdi>.</p>'''
 
     title = t("ملخص تحسين التسجيل", "Recording enhancement summary")
     original = t("قبل التحسين", "Before enhancement")
@@ -80,6 +92,7 @@ th, td {{ border-bottom: 1px solid #bac7ce; padding: .5rem; text-align: start; }
 <li>{t("معادل الترددات", "Equalizer")} <bdi>{eq_text}</bdi></li>
 </ul>
 <p>{t("تصف القياسات النسخة المحسّنة قبل الترميز إلى الصيغة المختارة.", "The result was measured before encoding to the selected format.")}</p>
+{background_section}
 </main>
 </html>"""
     path.write_text(document, encoding="utf-8")

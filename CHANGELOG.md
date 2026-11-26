@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.6.0 Beta — 26 November 2026
+
+- Added optional local background audio after voice enhancement: four original MIT-licensed compositions, local import, explicit preview/apply/cancel/remove, one strength control and reset. Backgrounds start at the beginning, loop with crossfades when shorter, and stay within the recording duration without intro/outro.
+- Added voice-priority automatic ducking with lookahead, short-pause hold and gradual return, adapting balance and timing for poetry, lectures, podcasts and audiobooks. Quran mode is excluded at UI, mixing and output boundaries. Speech-only enhancement and AI/reference settings retain their existing processing.
+- Kept background choice per recording, recalculated its mix after voice edits, and extended reference undo to restore the exact prior mixture. Export saves one approved result; the optional report separates voice enhancement from final mix measurements. Added isolated temporary previews and deferred Windows decoder cleanup.
+- Added bilingual beta setup information, bundled-library notices, current screenshots and release/download documentation. Background balance and listening quality remain experimental pending review on real recordings.
+
 ## 0.5.0 — 26 November 2026
 
 - Published the self-contained Windows x64 installer in GitHub release `v0.5.0`, with a direct anonymous download, SHA-256 sidecar and a third-party license/source archive. Downloaded all 97,984,844 installer bytes without authentication and verified identity with the installer tested locally. Python, the Arabic font, runtime libraries and audio tools are included.

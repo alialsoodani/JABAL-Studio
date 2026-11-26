@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFileDialog, QF
 from .core import DEFAULTS, MODES, Settings, analyze, enhance, export_audio, read_audio, report
 from .storage import Store, import_ai_settings
 from .reference import ReferenceResult, enhance_by_reference
+from .background import BackgroundChoice, BackgroundResult, mix_background
 
 T = {
 "ar": {"title":"جبل ستوديو", "subtitle":"JABAL Studio  •  لصوتك حضور", "studio":"الاستوديو", "advanced":"إعدادات متقدمة", "mode":"نوع المحتوى", "profile":"الملف الصوتي", "import":"استيراد تسجيل", "drop":"أسقط ملفاً صوتياً هنا أو اختر ملفاً", "browse":"استعراض", "reference":"المراجع الصوتية", "add_ref":"إضافة مرجع", "manage_ref":"إدارة المراجع", "controls":"تشكيل الصوت", "depth":"العمق", "warmth":"الدفء", "clarity":"الوضوح", "noise_reduction":"تقليل الضوضاء", "presence":"حضور الصوت", "loudness":"مستوى الصوت", "analyze":"تحليل", "enhance":"تحسين", "ai":"معايرة بالذكاء الاصطناعي", "output":"التصدير", "save":"حفظ التسجيل والتقرير", "original":"الأصل", "enhanced":"المحسّن", "play":"تشغيل / إيقاف", "pause":"إيقاف", "choose":"اختر مجلداً", "status":"جاهز", "no_file":"اختر تسجيلاً أولاً", "analysis":"تحليل التسجيل", "comparison":"الاستماع والمقارنة", "save_profile":"حفظ ملف صوتي", "reset":"استعادة الافتراضي", "import_ai":"استيراد إعدادات AI", "language":"English", "volume":"الصوت", "ready":"اكتمل", "error":"خطأ", "cancel":"إلغاء", "approve":"تطبيق الإعدادات", "ai_note":"ستُحفظ قياسات رقمية فقط. راجعها قبل مشاركتها يدوياً مع ChatGPT أو Codex.", "no_ref":"بلا مرجع — يمكنك إضافة مرجع لتحسين المعايرة", "exported":"تم تصدير التسجيل والتقرير", "select_output":"مجلد التصدير", "format":"الصيغة", "hum":"إزالة الطنين", "ratio":"نسبة الضغط", "limiter":"حد الذروة dBFS", "delete":"حذف", "rename":"إعادة تسمية", "duplicate":"نسخ", "load":"تحميل", "preview":"استماع", "refs":"المراجع", "profiles":"الملفات الصوتية", "privacy":"لا تُرفع التسجيلات تلقائياً. يعمل التحسين دون إنترنت.", "copy_prompt":"فتح ChatGPT", "waveform":"الموجة الصوتية"},
@@ -166,6 +167,8 @@ class ReferenceUndo:
     export_stage: bool
     playback_index: int
     previous_run: ReferenceRun | None
+    background_choice: BackgroundChoice | None = None
+    background_result: BackgroundResult | None = None
 
 
 class Window(QMainWindow):
@@ -181,6 +184,8 @@ class Window(QMainWindow):
         self.reference_run = None
         self.reference_undo = None
         self.export_stage = False
+        self.background_choice = None
+        self.background_result = None
         self.source_recorded = False
         self.busy = False
         self.source = None; self.audio = None; self.sr = None; self.processed = None; self.metrics = None
@@ -190,6 +195,8 @@ class Window(QMainWindow):
         self.record_timer.timeout.connect(self.update_recording_time)
         self.player = QMediaPlayer(self); self.audio_out = QAudioOutput(self); self.player.setAudioOutput(self.audio_out)
         self.audio_out.setVolume(0.7)
+        self.preview_directory = tempfile.TemporaryDirectory(prefix="jabal-listen-", ignore_cleanup_errors=True)
+        self.preview_number = 0
         self.player.playbackStateChanged.connect(self.update_play_button)
         self.player.positionChanged.connect(self.update_playback_position)
         self.player.durationChanged.connect(self.update_playback_duration)
@@ -300,6 +307,9 @@ class Window(QMainWindow):
             return
         self.settings = settings
         self.processed = None
+        self.background_result = None
+        if settings.mode == "quran":
+            self.background_choice = None
         self.export_stage = False
         self.player.stop(); self.play_source.setCurrentIndex(0)
         self.update_ui_state()
@@ -397,7 +407,8 @@ class Window(QMainWindow):
             return
         original, sample_rate, mode = self.audio, self.sr, self.settings.mode
         previous = ReferenceUndo(self.settings, self.processed, self.export_stage,
-                                 self.play_source.currentIndex(), self.reference_run)
+                                 self.play_source.currentIndex(), self.reference_run,
+                                 self.background_choice, self.background_result)
         self.player.stop()
 
         def work():
@@ -426,6 +437,8 @@ class Window(QMainWindow):
         self.player.stop()
         self.apply_settings(previous.settings, reference=True)
         self.processed = previous.processed
+        self.background_choice = previous.background_choice if self.settings.mode != "quran" else None
+        self.background_result = previous.background_result if self.background_choice else None
         self.export_stage = previous.export_stage
         self.reference_run = previous.previous_run
         self.reference_pending = True
@@ -575,6 +588,8 @@ class Window(QMainWindow):
             self.reference_pending = self.reference_mode
             self.source_recorded = recorded
             self.export_stage = False
+            self.background_choice = None
+            self.background_result = None
             self.audio,self.sr = result; self.source=path; self.processed=None; self.metrics=None
             self.filename.setText(f"{Path(path).name}  •  {len(self.audio)/self.sr:.1f}s"); self.wave.set_audio(self.audio)
             self.player.stop(); self.play_source.setCurrentIndex(0)
@@ -633,6 +648,18 @@ class Window(QMainWindow):
     def show_enhanced(self,audio):
         self.export_stage = False
         self.processed=audio
+        self.background_result = None
+        if self.settings.mode == "quran":
+            self.background_choice = None
+        if self.background_choice is not None:
+            choice, settings, sr = self.background_choice, self.settings, self.sr
+            def done(result):
+                self.set_background(choice, result)
+            self.run_task(lambda: mix_background(audio, sr, choice, settings.mode, settings.limiter_db),
+                          done, self.localized("جارٍ موازنة الخلفية مع الصوت…", "Balancing the background with speech…"),
+                          self.localized("تعذّر مزج الخلفية. افتح «إضافة خلفية» لإعادة المحاولة أو إزالتها.",
+                                         "Could not mix the background. Open Add background to retry or remove it."))
+            return
         with QSignalBlocker(self.play_source):
             self.play_source.setCurrentIndex(1)
         self.switch_playback()
@@ -641,10 +668,13 @@ class Window(QMainWindow):
         self.player.stop()
         if self.play_source.currentIndex()==0 and self.source: self.player.setSource(QUrl.fromLocalFile(self.source))
         elif self.processed is not None:
-            from tempfile import gettempdir
+            if not self.background_ready():
+                self.player.setSource(QUrl())
+                return
             import soundfile as sf
-            path=Path(gettempdir())/"jabal-preview.wav"
-            preview=self.processed
+            self.preview_number += 1
+            path=Path(self.preview_directory.name)/f"preview-{self.preview_number}.wav"
+            preview=self.output_audio()
             if self.match_level.isChecked() and self.audio is not None:
                 original_rms=float(np.sqrt(np.mean(self.audio.astype(np.float64)**2)))
                 enhanced_rms=float(np.sqrt(np.mean(preview.astype(np.float64)**2)))
@@ -659,6 +689,32 @@ class Window(QMainWindow):
             self.original_button.setChecked(self.play_source.currentIndex()==0)
             self.enhanced_button.setChecked(self.play_source.currentIndex()==1)
             self.source_hint.setText(self.tr("enhanced_full") if self.play_source.currentIndex() else self.tr("original_full"))
+    def output_audio(self):
+        if (self.settings.mode != "quran" and self.background_choice is not None
+                and self.background_result is not None):
+            return self.background_result.audio
+        return self.processed
+
+    def background_ready(self):
+        return self.settings.mode == "quran" or self.background_choice is None or self.background_result is not None
+
+    def set_background(self, choice, result):
+        if self.settings.mode == "quran":
+            choice, result = None, None
+        self.background_choice, self.background_result = choice, result
+        with QSignalBlocker(self.play_source):
+            self.play_source.setCurrentIndex(1)
+        self.switch_playback()
+        self.update_ui_state()
+
+    def add_background(self):
+        if self.busy or self.recorder is not None or self.processed is None or self.settings.mode == "quran":
+            return
+        from .ui_background import BackgroundDialog
+        self.player.stop()
+        dialog = BackgroundDialog(self)
+        dialog.exec()
+        dialog.dispose()
     def play_pause(self):
         if not self.source: return self.require_audio()
         if self.player.playbackState()==QMediaPlayer.PlayingState: self.player.pause()
@@ -696,6 +752,8 @@ class Window(QMainWindow):
         self.output_dir.setText(self.output_folder)
 
     def open_export(self):
+        if not self.background_ready():
+            return
         self.export_stage = True
         self.update_ui_state()
         self.format.setFocus(Qt.OtherFocusReason)
@@ -706,7 +764,7 @@ class Window(QMainWindow):
     def export(self):
         from .export_report import write_html_report
 
-        if self.busy:
+        if self.busy or not self.background_ready():
             return
         if self.processed is None:
             QMessageBox.information(self,self.tr("output"),self.tr("enhance")); return
@@ -719,7 +777,9 @@ class Window(QMainWindow):
             prompt = self.localized("استبدال الملفات الموجودة؟", "Replace the existing files?")
             if QMessageBox.question(self, self.tr("output"), prompt + "\n" + "\n".join(conflicts)) != QMessageBox.Yes:
                 return
-        audio, original, sr = self.processed, self.audio, self.sr
+        audio, original, sr = self.output_audio(), self.audio, self.sr
+        speech = self.processed
+        background = self.background_choice if self.settings.mode != "quran" else None
         settings, language, metrics = self.settings, self.lang, self.metrics
 
         def work():
@@ -730,7 +790,9 @@ class Window(QMainWindow):
             with tempfile.TemporaryDirectory(dir=target.parent) as folder:
                 staged = Path(folder) / report_path.name
                 write_html_report(staged, source_path.name, metrics or analyze(original, sr),
-                                  analyze(audio, sr), settings, language)
+                                  analyze(speech, sr), settings, language,
+                                  background=({"name": background.name, "strength": background.strength,
+                                               "metrics": analyze(audio, sr)} if background else None))
                 export_audio(audio, sr, target)
                 try:
                     staged.replace(report_path)
@@ -837,6 +899,15 @@ class Window(QMainWindow):
             event.ignore()
             return
         if self.recorder is not None: self.stop_recording(load=False)
+        self.player.stop()
+        self.player.setSource(QUrl())
+        self.player.deleteLater()
+        directory = self.preview_directory
+        def cleanup(attempt=0):
+            directory.cleanup()
+            if Path(directory.name).exists() and attempt < 30:
+                QTimer.singleShot(100, lambda: cleanup(attempt + 1))
+        QTimer.singleShot(0, cleanup)
         super().closeEvent(event)
 
 

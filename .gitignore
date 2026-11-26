@@ -12,6 +12,7 @@ installer/innosetup-*.exe
 *.wav
 *.mp3
 *.flac
+!src/jabal/assets/backgrounds/*.flac
 !tests/fixtures/*.wav
 .uv-cache/
 .uv-python/

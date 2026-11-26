@@ -9,6 +9,10 @@
 AppId={{D05AF09D-F9EB-4DD2-B37B-C6427723DE22}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+#ifdef Prerelease
+AppVerName={#MyAppName} {#MyAppVersion} (Beta)
+DisableWelcomePage=no
+#endif
 AppPublisher=JABAL Studio
 VersionInfoVersion={#MyAppVersion}.0
 DefaultDirName={localappdata}\Programs\JABAL Studio
@@ -39,3 +43,17 @@ Name: "{userdesktop}\JABAL Studio"; Filename: "{app}\JABAL-Studio.exe"; Tasks: d
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 [Run]
 Filename: "{app}\JABAL-Studio.exe"; Description: "{cm:LaunchProgram,JABAL Studio}"; Flags: nowait postinstall skipifsilent
+
+#ifdef Prerelease
+[CustomMessages]
+ar.BetaTitle=جبل ستوديو — نسخة تجريبية
+en.BetaTitle=JABAL Studio — Beta release
+ar.BetaNotice=هذه نسخة تجريبية. ميزة الخلفية الصوتية والخفض التلقائي قيد التجربة؛ استمع إلى النتيجة قبل التصدير.%n%nيحتوي ملف التنصيب متطلبات التشغيل. إذا اخترت مجلد النسخة السابقة، فسيحدّثها مع الاحتفاظ بالإعدادات المحلية والتسجيلات.
+en.BetaNotice=This is a beta release. Background audio and automatic ducking are experimental; listen to the result before exporting.%n%nRuntime requirements are included. Installing into the previous version's folder updates it while retaining local settings and recordings.
+[Code]
+procedure InitializeWizard();
+begin
+  WizardForm.WelcomeLabel1.Caption := ExpandConstant('{cm:BetaTitle}');
+  WizardForm.WelcomeLabel2.Caption := ExpandConstant('{cm:BetaNotice}');
+end;
+#endif

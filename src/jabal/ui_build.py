@@ -368,6 +368,8 @@ def build_studio(w):
     w.progress.setTextVisible(False)
     w.progress.hide()
     status_row.addWidget(w.progress)
+    w.background_button = _action(w, t("إضافة خلفية", "Add background"), w.add_background)
+    status_row.addWidget(w.background_button)
     w.continue_button = _action(w, t("متابعة إلى التصدير", "Continue to export"), w.open_export, True)
     status_row.addWidget(w.continue_button)
     footer_lay.addLayout(status_row)
@@ -502,12 +504,16 @@ def update_state(w):
     w.save_original_button.setEnabled(ready)
     for widget in (w.play_button, w.stop_button, w.original_button, w.seek):
         widget.setEnabled(source and not recording)
-    w.enhanced_button.setEnabled(result and not recording)
+    w.enhanced_button.setEnabled(result and not recording and w.background_ready())
     w.match_level.setEnabled(result and not recording)
     w.continue_button.setVisible(result and not w.export_stage)
-    w.continue_button.setEnabled(ready)
+    w.continue_button.setEnabled(ready and w.background_ready())
+    w.background_button.setVisible(result and w.settings.mode != "quran")
+    w.background_button.setEnabled(ready)
+    w.background_button.setToolTip(t("اختر خلفية أو عدّلها أو أزلها قبل التصدير.",
+                                      "Choose, adjust or remove a background before export."))
     w.export_controls.setVisible(result and w.export_stage)
-    w.export_controls.setEnabled(ready)
+    w.export_controls.setEnabled(ready and w.background_ready())
     for index, button in enumerate((w.original_button, w.enhanced_button)):
         button.setCheckable(True)
         button.setChecked(source and w.play_source.currentIndex() == index)
@@ -542,6 +548,12 @@ def update_state(w):
                            "AI settings are active. Choose Enhance recording to hear the result."))
     else:
         w.status.setText(states[stage])
+    if result and w.settings.mode != "quran" and w.background_choice is not None:
+        w.status.setText(t("الخلفية مضافة. استمع إلى المزج قبل التصدير.",
+                           "Background added. Listen to the mix before exporting.") if w.background_ready() else t(
+                               "الخلفية تحتاج إلى إعادة مزج. افتح «إضافة خلفية» لإعادة المحاولة أو إزالتها.",
+                               "The background needs mixing again. Open Add background to retry or remove it."))
+        w.background_button.setToolTip(w.background_choice.name)
     w.summary.setText(report(w.metrics, w.lang) if analyzed else t(
         "التسجيل جاهز للتحليل." if source else "أضف تسجيلاً لقياس مستواه وضجيج الخلفية.",
         "The recording is ready to analyze." if source else "Add a recording to check its level and estimated background noise.",

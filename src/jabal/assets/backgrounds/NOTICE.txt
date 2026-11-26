@@ -1,0 +1,9 @@
+JABAL Studio original background compositions
+Copyright (c) 2026 alialsoodani
+
+These recordings and their generator are distributed under the MIT license in
+the repository root. They contain original procedural synthesis, without third
+party samples or arrangements of existing tunes. You may use these recordings
+in your exported audio, including modified and mixed versions, under that license.
+
+Reproduce the assets with scripts/generate_background_library.py.

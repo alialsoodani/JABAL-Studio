@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jabal-studio"
-version = "0.5.0"
+version = "0.6.0"
 description = "Arabic-first offline spoken-word audio studio"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -21,7 +21,7 @@ jabal-studio = "jabal.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-jabal = ["assets/*.ico"]
+jabal = ["assets/*.ico", "assets/backgrounds/*.flac", "assets/backgrounds/*.json", "assets/backgrounds/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

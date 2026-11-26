@@ -1,0 +1,34 @@
+[
+  {
+    "id": "quiet-poetry",
+    "file": "quiet-poetry.flac",
+    "ar": "شعر هادئ",
+    "en": "Quiet poetry",
+    "description_ar": "لحن خفيف بلا إيقاع، للمقاطع التأملية.",
+    "description_en": "A light, beat-free melody for reflective passages."
+  },
+  {
+    "id": "soft-tone",
+    "file": "soft-tone.flac",
+    "ar": "نغمة ممتدة",
+    "en": "Soft sustained tone",
+    "description_ar": "طبقات هادئة ممتدة، من دون لحن بارز أو إيقاع.",
+    "description_en": "Gentle sustained layers without a prominent melody or beat."
+  },
+  {
+    "id": "simple-podcast",
+    "file": "simple-podcast.flac",
+    "ar": "بودكاست بسيط",
+    "en": "Simple podcast",
+    "description_ar": "نغمات قليلة ومتباعدة تترك مساحة للكلام.",
+    "description_en": "Sparse, spaced notes that leave room for speech."
+  },
+  {
+    "id": "light-drama",
+    "file": "light-drama.flac",
+    "ar": "طابع درامي خفيف",
+    "en": "Light dramatic mood",
+    "description_ar": "مساحة أعمق وحركة لحنية بطيئة، بلا إيقاع.",
+    "description_en": "Deeper layers and slow melodic movement, without a beat."
+  }
+]
